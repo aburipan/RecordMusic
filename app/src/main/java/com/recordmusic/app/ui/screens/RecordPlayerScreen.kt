@@ -44,8 +44,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import EqPreset
-import SleepTimerOption
+import com.recordmusic.app.data.EqPreset
+import com.recordmusic.app.data.SleepTimerOption
 import com.recordmusic.app.data.VinylStyle
 import com.recordmusic.app.ui.components.AddToPlaylistDialog
 import com.recordmusic.app.ui.components.CreatePlaylistDialog
