@@ -1,0 +1,45 @@
+# GitHub Actions ワークフローの基本テンプレート
+# 配置場所: .github/workflows/main.yml
+
+name: CI
+
+on:
+  # main ブランチへの push と Pull Request 時に実行
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  # GitHub の Actions タブから手動実行できるようにする
+  workflow_dispatch:
+
+# 必要最小限の権限を付与
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run basic check
+        run: |
+          echo "Workflow started on ${{ github.ref_name }}"
+          echo "Event: ${{ github.event_name }}"
+
+      # 言語や環境に合わせて、ここにセットアップやテスト・ビルド手順を追加してください
+      # 例:
+      # - name: Setup runtime
+      #   uses: actions/setup-node@v4 # Python の場合は actions/setup-python など
+      #   with:
+      #     node-version: "lts/*"
+      #
+      # - name: Install dependencies
+      #   run: npm ci
+      #
+      # - name: Run tests
+      #   run: npm test
